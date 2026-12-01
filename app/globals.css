@@ -1,0 +1,38 @@
+/* Palette from colormind.io (random): navy, slate, sage, light sage, paper. */
+:root {
+  --navy: #1b202c;
+  --slate: #474f55;
+  --sage: #738277;
+  --sage-light: #a9bea9;
+  --paper: #fafaf7;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+  color: var(--paper);
+  background: var(--navy);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}

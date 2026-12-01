@@ -1,0 +1,144 @@
+.page {
+  /* Image aspect ratio (2084 × 4624), used to size the image by height. */
+  --ratio: 0.4507;
+  --pad: clamp(1.25rem, 4vw, 6rem);
+  --frame-pad: clamp(0.5rem, 1vw, 1.25rem);
+
+  display: grid;
+  flex: 1;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(
+      ellipse at 70% 40%,
+      rgb(115 130 119 / 0.18),
+      transparent 60%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgb(169 190 169 / 0.05) 0 1px,
+      transparent 1px 3rem
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgb(169 190 169 / 0.05) 0 1px,
+      transparent 1px 3rem
+    ),
+    var(--navy);
+}
+
+.main {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(1.5rem, 5vw, 8rem);
+  inline-size: min(100%, 160rem);
+  margin-inline: auto;
+  padding: var(--pad);
+}
+
+.copy {
+  display: grid;
+  gap: clamp(0.75rem, 0.5rem + 1vw, 1.75rem);
+  text-align: center;
+  justify-items: center;
+}
+
+.eyebrow,
+.status {
+  font-family: var(--font-mono);
+  font-size: clamp(0.8rem, 0.7rem + 0.3vw, 1.25rem);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--sage-light);
+}
+
+.title {
+  font-family: var(--font-stencil);
+  font-weight: 800;
+  font-size: clamp(4rem, 2rem + 6vw, 10rem);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--paper);
+}
+
+.status {
+  color: var(--sage);
+  text-wrap: balance;
+}
+
+.dot {
+  display: inline-block;
+  margin-inline-end: 0.75em;
+  vertical-align: 0.05em;
+  inline-size: 0.6em;
+  block-size: 0.6em;
+  border-radius: 50%;
+  background: var(--sage-light);
+  box-shadow: 0 0 0 0 rgb(169 190 169 / 0.6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dot {
+    animation: ping 2s ease-out infinite;
+  }
+}
+
+@keyframes ping {
+  to {
+    box-shadow: 0 0 0 0.6em rgb(169 190 169 / 0);
+  }
+}
+
+/* Corner brackets drawn with gradients, like a viewfinder. */
+.frame {
+  --c: var(--sage-light);
+  --l: clamp(1rem, 2vw, 2.5rem);
+  --t: 2px;
+
+  padding: var(--frame-pad);
+  background:
+    linear-gradient(var(--c) 0 0) top left / var(--l) var(--t),
+    linear-gradient(var(--c) 0 0) top left / var(--t) var(--l),
+    linear-gradient(var(--c) 0 0) top right / var(--l) var(--t),
+    linear-gradient(var(--c) 0 0) top right / var(--t) var(--l),
+    linear-gradient(var(--c) 0 0) bottom left / var(--l) var(--t),
+    linear-gradient(var(--c) 0 0) bottom left / var(--t) var(--l),
+    linear-gradient(var(--c) 0 0) bottom right / var(--l) var(--t),
+    linear-gradient(var(--c) 0 0) bottom right / var(--t) var(--l);
+  background-repeat: no-repeat;
+}
+
+.cat {
+  display: block;
+  /* Size from the viewport, not %, so the frame hugs the image. */
+  inline-size: min(100vw - 2 * (var(--pad) + var(--frame-pad)), 58vh * var(--ratio));
+  inline-size: min(100vw - 2 * (var(--pad) + var(--frame-pad)), 58dvh * var(--ratio));
+  block-size: auto;
+  aspect-ratio: 2084 / 4624;
+  border-radius: 2px;
+  box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.45);
+}
+
+/* Side by side on desktop and on landscape phones/tablets. */
+@media (width >= 56rem), (width >= 36rem) and (orientation: landscape) {
+  .main {
+    grid-template-columns: minmax(0, max-content) auto;
+    justify-content: center;
+    align-items: center;
+    justify-items: stretch;
+  }
+
+  .copy {
+    text-align: start;
+    justify-items: start;
+  }
+
+  .cat {
+    /* Fill the viewport height, minus page padding and frame padding. */
+    inline-size: calc((100vh - 2 * (var(--pad) + var(--frame-pad))) * var(--ratio));
+    inline-size: calc((100dvh - 2 * (var(--pad) + var(--frame-pad))) * var(--ratio));
+  }
+}
